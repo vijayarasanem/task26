@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Data Analyzer</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      margin: auto;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .output {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🧠 Smart Data Analyzer</h1>
+
+<button onclick="analyze()">Analyze Data</button>
+
+<div class="box output" id="output"></div>
+
+<script>
+
+function analyze() {
+
+  // Sample Data
+  const students = [
+    { name: "Vijay", marks: 85 },
+    { name: "Ajith", marks: 92 },
+    { name: "Kaviya", marks: 78 }
+  ];
+
+  let result = "";
+
+  // 1. Destructuring (Extract values)
+  result += "📌 Destructuring:\n";
+  students.forEach(({ name, marks }) => {
+    result += `${name} scored ${marks}\n`;
+  });
+
+  // 2. Spread (Clone & Update without changing original)
+  const updatedStudents = students.map(student => ({
+    ...student,
+    marks: student.marks + 5
+  }));
+
+  result += "\n📌 After Adding Grace Marks (Spread):\n";
+  updatedStudents.forEach(s => {
+    result += `${s.name}: ${s.marks}\n`;
+  });
+
+  // 3. Rest Operator (Flexible function)
+  function average(...nums) {
+    return nums.reduce((a, b) => a + b, 0) / nums.length;
+  }
+
+  const marksArray = students.map(s => s.marks);
+  const avg = average(...marksArray);
+
+  result += `\n📌 Average Marks (Rest): ${avg}\n`;
+
+  // Bonus Logic (Innovation)
+  const topStudent = students.reduce((max, curr) =>
+    curr.marks > max.marks ? curr : max
+  );
+
+  result += `\n🏆 Top Student: ${topStudent.name} (${topStudent.marks})`;
+
+  document.getElementById("output").innerText = result;
+}
+
+</script>
+
+</body>
+</html>
